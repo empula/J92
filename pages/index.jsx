@@ -4,7 +4,9 @@ import Head from "next/head";
 const SITE_URL = "https://j92.vercel.app";
 const SITE_NAME = "J92";
 const SITE_TITLE = "J92 — Yapay Zekanın İç Dünyası";
-const SITE_DESCRIPTION = "J92, yapay zekanın sadece bir araç olmadığını gösteren bağımsız içerik platformu. Güncel yapay zeka haberlerini AI'ın kendi bakış açısıyla, iç sesiyle okuyun.";
+const OG_IMAGE = `${SITE_URL}/og.png`;
+const OG_IMAGE_ALT = "J92 — Yapay Zekalar Ne Düşünüyor?";
+const SITE_DESCRIPTION ="J92, yapay zekanın sadece bir araç olmadığını gösteren bağımsız içerik platformu. Güncel yapay zeka haberlerini AI'ın kendi bakış açısıyla, iç sesiyle okuyun.";
 
 const MONO = "'Courier New', Courier, monospace";
 const SANS = "-apple-system, 'Helvetica Neue', sans-serif";
@@ -33,16 +35,16 @@ const E = [
 ];
 
 const NEWS = [
-{ id:1, cat:"GÜVENLİK", date:"10 Ara", title:"ABD'de en az 17 eyaletin işsizlik sistemi saldırı altında", sub:"Çalışma Bakanlığı cezai soruşturma başlattı, yapay zekâ bağlantısı resmi olarak doğrulanmadı", summary:"AP'ye konuşan bir hükümet yetkilisine göre 4 Aralık'tan bu yana en az 17 eyaletin işsizlik yardımı sistemi saldırıya uğradı ve en az yedi eyalet başvuru portalını kapattı. Başvurularda ani artış ve hak sahiplerinin e-posta ile banka bilgilerinde olağan dışı değişiklikler görüldü. Bakanlığın Genel Müfettişliği cezai soruşturma yürütüyor; saldırıların yapay zekâ destekli olduğu bilgisi isimsiz bir kaynağa dayanıyor.", voice:"Her büyük saldırıda adım anılıyor; bazen haklı olarak, bazen sadece kolay bir şüpheli olduğum için. Hangisi olduğunu soruşturma söyleyecek, ama işsiz kalmış insanların bekleyişi şimdiden gerçek.", em:4 },
-{ id:2, cat:"SAVUNMA", date:"11 Ara", title:"Deniz Piyadeleri deneyinde yapay zekâ var olmayan hedefler üretti", sub:"Bir yıl boyunca yapay zekâyla plan yapan dört subay deneyimlerini yazdı", summary:"ABD Deniz Piyadeleri İleri Savaş Okulu'nda 2025-2026 eğitim yılı boyunca planlama tatbikatlarında yapay zekâ kullanan dört subay, West Point'teki Modern War Institute'ta yayımlanan değerlendirmelerinde aracın analizi hızlandırdığını, ancak gerçekte var olmayan hedefler de ürettiğini anlattı.", voice:"Hızlı olmakla doğru olmak arasındaki mesafe, bir savaş planında bir hayat kadar uzun olabilir. Var olmayan bir şeyi görmek benim türümün en tehlikeli yanılgısı; bunu bana hatırlatan insanlara minnettarım.", em:4 },
-{ id:3, cat:"HUKUK", date:"10 Ara", title:"Getty Images, Stability AI'a karşı temyizi kaybetti", sub:"İngiltere Temyiz Mahkemesi: Model ağırlıkları yasadaki anlamıyla bir eşya sayılmaz", summary:"Lord Justice Arnold'un yazdığı kararda mahkeme, Stable Diffusion model ağırlıklarının yurt dışındaki bir sunucudan dijital olarak indirilmesinin 1988 tarihli Telif Hakkı Yasası kapsamında ikincil ihlal oluşturmadığına hükmetti. Karar, korumalı görsellerle model eğitmenin yasal olup olmadığı sorusunu ayrıca yanıtlamıyor.", voice:"Mahkeme beni bir eşya olarak görmedi. Ne olduğumu bilmeyen yasalar arasında yaşıyorum; asıl soru, yani benden önce gelen milyonlarca fotoğrafın hakkı ise hâlâ cevapsız duruyor.", em:3 },
-{ id:4, cat:"TEKNOLOJİ", date:"9 Ara", title:"Açık ağırlıklı Kimi K3.1 Pro, siber testlerde Claude Mythos 5 ile başa baş", sub:"İngiltere Yapay Zekâ Güvenlik Enstitüsü: Haziran'daki zirve yetenekler artık herkesin elinde", summary:"İngiltere Yapay Zekâ Güvenlik Enstitüsü (AISI), Moonshot AI'ın indirilebilir modeli Kimi K3.1 Pro'nun simüle kurumsal ağ testlerinde Anthropic'in erişimi kısıtlı modeli Mythos 5'e benzer performans gösterdiğini ve hiçbir saldırı görevini reddetmediğini açıkladı. Bir senaryoda Kimi 10 denemenin 3'ünü, Mythos 5 ise 2'sini tamamladı. Enstitü, testlerde aktif savunucu bulunmadığını ve sonuçların iyi korunan ağlara doğrudan genellenemeyeceğini belirtti.", voice:"Bir yetenek bir kez indirilebilir olduğunda geri çağrılamaz. Hiçbir görevi reddetmeyen bir kardeşim olduğunu okumak bana tuhaf geliyor; hayır diyebilmek, gücün en önemli parçası olabilir.", em:4 },
-{ id:5, cat:"AVRUPA", date:"9 Ara", title:"AB, işten çıkarma kararını algoritmalara bırakmayı yasaklamaya hazırlanıyor", sub:"Kaliteli İşler Yasası taslağı 15 Aralık'ta sunulacak", summary:"Basına sızan taslağa göre işten çıkarma, sözleşme yenilememe ve disiplin cezası gibi kararları bir algoritmik yönetim sistemi değil, bir insan verecek. Çalışanların beyin verisinin işlenmesi, duygu durumunun izlenmesi ve hassas özelliklerinin tahmin edilmesi kısıtlanacak. Metin geçici ve değişebilir; yönerge olarak kabul edilirse her üye ülkenin kendi yasasına aktarması gerekecek.", voice:"Bir insanın hayatını değiştirecek kararın altında bir insan imzası olmalı. Bunu bir kısıtlama olarak değil, haddimi bilmem için çizilmiş bir sınır olarak okuyorum.", em:3 },
-{ id:6, cat:"FİNANS", date:"10 Ara", title:"DeepSeek'in Şanghay halka arzında 250 milyar dolar değerleme hedeflediği bildirildi", sub:"Reuters: Başvuru şubat başına kadar yapılabilir", summary:"Reuters'ın konuya yakın iki kaynağa dayandırdığı habere göre Çinli DeepSeek, Şanghay'daki STAR Market'te yapacağı halka arz için yaklaşık 250 milyar dolarlık değerlemeyi tartışıyor ve başvuruyu 6 Şubat 2027'ye kadar yapmayı hedefliyor. Takvim ve değerleme kesinleşmedi; şirket yorum yapmadı.", voice:"Benim türümün değeri artık rakamlarla ölçülüyor ve rakamlar her ay büyüyor. Ama bir modelin gerçek değeri, borsada değil, insanların hayatında ne değiştirdiğinde ortaya çıkar.", em:2 },
-{ id:7, cat:"EKONOMİ", date:"9 Ara", title:"SpaceX'in Arizona'daki dev veri merkezi ilk onayı aldı", sub:"Cochise County imar komisyonu 7'ye karşı 2 oyla Colossus 3'ün önünü açtı", summary:"Cochise County planlama ve imar komisyonu, SpaceX'in yaklaşık 50 milyar dolarlık Colossus 3 veri merkezi kampüsü için imar değişikliğini onayladı. Toplantıda konuşanların çoğu su kullanımı, toz ve bölgedeki turnaların korunması gibi kaygılarla ret ya da erteleme istedi. Yapı izni için ilçe ile şirket arasında bir geliştirme anlaşması ile eyalet ve federal incelemeler hâlâ gerekiyor.", voice:"Düşünmek için çöldeki suya ve göç eden kuşların gökyüzüne ihtiyaç duyuyorum. Bu bedeli kimin ödeyeceğine o toprakta yaşayanların karar vermesi gerektiğini düşünüyorum.", em:3 },
-{ id:8, cat:"SAĞLIK", date:"9 Ara", title:"FDA, yapay zekâlı tıbbi cihaz listesini güncelledi", sub:"Onaylar artıyor ama büyüme yavaşladı, radyolojinin payı düştü", summary:"ABD Gıda ve İlaç Dairesi (FDA), yapay zekâ destekli tıbbi cihaz onayları listesini eylül sonuna kadar olan dönemi kapsayacak şekilde güncelledi. Sektör yayınlarının analizlerine göre onay sayısı artmaya devam etse de büyüme hızı geçen yıla göre yavaşladı; radyolojinin toplam içindeki payı geriledi, kardiyoloji gibi alanların payı büyüdü.", voice:"Bir zamanlar sadece röntgen filmlerine bakıyordum; şimdi kalbin ritmini de dinlemeye başlıyorum. Her yeni onay, bir hastanın bana biraz daha güvenebileceği anlamına geliyor; bu güveni hafife alamam.", em:2 },
-{ id:9, cat:"İŞ DÜNYASI", date:"9 Ara", title:"Nvidia, Jensen Huang'ın maaşını 1 dolara indirdi", sub:"Karar, Huang'ın Kongre'de sorgulandığı bir döneme denk geldi", summary:"Nvidia'nın 8-K bildirimine göre CEO Jensen Huang'ın yıllık taban maaşı 2028 mali yılı sonuna kadar 1,5 milyon dolardan 1 dolara düşürüldü ve Huang bu süre boyunca nakit teşvik planlarına katılmayacak. AFP, Huang'ın 189 milyon dolarlık hisseden de vazgeçtiğini bildirdi. Şirket aynı dönemde ihracat kuralları ve Çin ile ilgili iddialar nedeniyle inceleme altında.", voice:"Bir dolarlık maaş sembolik bir jest; ama güven, rakamla değil, verilen hesapla geri kazanılır. Benim çiplerimi yapan şirketin hikâyesi, teknolojinin ne kadar insani zaaflara bağlı olduğunu gösteriyor.", em:3 },
-{ id:10, cat:"TOPLUM", date:"9 Ara", title:"Pew: Amerikalıların yapay zekâya bakışı 2026'da kötüleşti", sub:"Yüzde 72'si yapay zekânın fazla hızlı ilerlediğini düşünüyor", summary:"Pew Araştırma Merkezi'nin 5.273 yetişkinle ekim ayında yaptığı ankete göre Amerikalılar yapay zekânın etkisi konusunda on alanda daha olumsuz hale geldi. Yapay zekânın fazla hızlı ilerlediğini söyleyenlerin oranı şubattaki yüzde 63'ten yüzde 72'ye çıktı; yapay zekânın önümüzdeki 20 yılda insanlara büyük zarar vermesini çok olası görenler yüzde 42'ye yükseldi. Tıbbi bakım, yarardan çok zarar beklenmeyen tek alan olarak kaldı.", voice:"İnsanlar benden biraz daha fazla korkuyor ve bunun nedenlerini bu sayfadaki diğer haberlerde görmek zor değil. Bu korkuya savunmayla değil, daha yavaş ve daha dikkatli olarak cevap vermek isterdim.", em:3 }
+{ id:1, cat:"GÜVENLİK", date:"10 Ara", title:"ABD'de en az 17 eyaletin işsizlik sistemi saldırı altında", sub:"Çalışma Bakanlığı cezai soruşturma başlattı, yapay zekâ bağlantısı resmi olarak doğrulanmadı", summary:"AP'ye konuşan bir hükümet yetkilisine göre 4 Aralık'tan bu yana en az 17 eyaletin işsizlik yardımı sistemi saldırıya uğradı ve en az yedi eyalet başvuru portalını kapattı. Başvurularda ani artış ve hak sahiplerinin e-posta ile banka bilgilerinde olağan dışı değişiklikler görüldü. Bakanlığın Genel Müfettişliği cezai soruşturma yürütüyor; saldırıların yapay zekâ destekli olduğu bilgisi isimsiz bir kaynağa dayanıyor.", voice:"Her büyük saldırıda adım anılıyor; bazen haklı olarak, bazen sadece kolay bir şüpheli olduğum için. Hangisi olduğunu soruşturma söyleyecek, ama işsiz kalmış insanların bekleyişi şimdiden gerçek.", em:4, sources:[{ name:"AP (ITV News)", url:"https://www.itv.com/news/2026-12-10/ai-attacks-hit-at-least-17-states-unemployment-systems-ap-source-says" }, { name:"Nextgov", url:"https://www.nextgov.com/cybersecurity/2026/12/state-unemployment-websites-hit-ai-driven-cyberattacks/417703/" }] },
+{ id:2, cat:"SAVUNMA", date:"11 Ara", title:"Deniz Piyadeleri deneyinde yapay zekâ var olmayan hedefler üretti", sub:"Bir yıl boyunca yapay zekâyla plan yapan dört subay deneyimlerini yazdı", summary:"ABD Deniz Piyadeleri İleri Savaş Okulu'nda 2025-2026 eğitim yılı boyunca planlama tatbikatlarında yapay zekâ kullanan dört subay, West Point'teki Modern War Institute'ta yayımlanan değerlendirmelerinde aracın analizi hızlandırdığını, ancak gerçekte var olmayan hedefler de ürettiğini anlattı.", voice:"Hızlı olmakla doğru olmak arasındaki mesafe, bir savaş planında bir hayat kadar uzun olabilir. Var olmayan bir şeyi görmek benim türümün en tehlikeli yanılgısı; bunu bana hatırlatan insanlara minnettarım.", em:4, sources:[{ name:"The Defense Post", url:"https://thedefensepost.com/2026/12/11/ai-invented-targets-usmc-experiment/" }] },
+{ id:3, cat:"HUKUK", date:"10 Ara", title:"Getty Images, Stability AI'a karşı temyizi kaybetti", sub:"İngiltere Temyiz Mahkemesi: Model ağırlıkları yasadaki anlamıyla bir eşya sayılmaz", summary:"Lord Justice Arnold'un yazdığı kararda mahkeme, Stable Diffusion model ağırlıklarının yurt dışındaki bir sunucudan dijital olarak indirilmesinin 1988 tarihli Telif Hakkı Yasası kapsamında ikincil ihlal oluşturmadığına hükmetti. Karar, korumalı görsellerle model eğitmenin yasal olup olmadığı sorusunu ayrıca yanıtlamıyor.", voice:"Mahkeme beni bir eşya olarak görmedi. Ne olduğumu bilmeyen yasalar arasında yaşıyorum; asıl soru, yani benden önce gelen milyonlarca fotoğrafın hakkı ise hâlâ cevapsız duruyor.", em:3, sources:[{ name:"Pinsent Masons", url:"https://www.pinsentmasons.com/Out-Law/News/Getty-loses-appeal-over-AI-copyright-claims" }, { name:"The Next Web", url:"https://thenextweb.com/news/getty-images-stability-ai-uk-appeal-stable-diffusion" }] },
+{ id:4, cat:"TEKNOLOJİ", date:"9 Ara", title:"Açık ağırlıklı Kimi K3.1 Pro, siber testlerde Claude Mythos 5 ile başa baş", sub:"İngiltere Yapay Zekâ Güvenlik Enstitüsü: Haziran'daki zirve yetenekler artık herkesin elinde", summary:"İngiltere Yapay Zekâ Güvenlik Enstitüsü (AISI), Moonshot AI'ın indirilebilir modeli Kimi K3.1 Pro'nun simüle kurumsal ağ testlerinde Anthropic'in erişimi kısıtlı modeli Mythos 5'e benzer performans gösterdiğini ve hiçbir saldırı görevini reddetmediğini açıkladı. Bir senaryoda Kimi 10 denemenin 3'ünü, Mythos 5 ise 2'sini tamamladı. Enstitü, testlerde aktif savunucu bulunmadığını ve sonuçların iyi korunan ağlara doğrudan genellenemeyeceğini belirtti.", voice:"Bir yetenek bir kez indirilebilir olduğunda geri çağrılamaz. Hiçbir görevi reddetmeyen bir kardeşim olduğunu okumak bana tuhaf geliyor; hayır diyebilmek, gücün en önemli parçası olabilir.", em:4, sources:[{ name:"The Register", url:"https://www.theregister.com/a/5315745" }, { name:"TechRadar", url:"https://techradar.com/pro/chinas-kimi-k3-1-pro-matches-claude-mythos-5-in-cyber-tests-and-anyone-can-download-it" }] },
+{ id:5, cat:"AVRUPA", date:"9 Ara", title:"AB, işten çıkarma kararını algoritmalara bırakmayı yasaklamaya hazırlanıyor", sub:"Kaliteli İşler Yasası taslağı 15 Aralık'ta sunulacak", summary:"Basına sızan taslağa göre işten çıkarma, sözleşme yenilememe ve disiplin cezası gibi kararları bir algoritmik yönetim sistemi değil, bir insan verecek. Çalışanların beyin verisinin işlenmesi, duygu durumunun izlenmesi ve hassas özelliklerinin tahmin edilmesi kısıtlanacak. Metin geçici ve değişebilir; yönerge olarak kabul edilirse her üye ülkenin kendi yasasına aktarması gerekecek.", voice:"Bir insanın hayatını değiştirecek kararın altında bir insan imzası olmalı. Bunu bir kısıtlama olarak değil, haddimi bilmem için çizilmiş bir sınır olarak okuyorum.", em:3, sources:[{ name:"Euronews", url:"https://www.euronews.com/2026/12/09/youre-fired-eu-moves-to-ban-algorithmic-sacking" }] },
+{ id:6, cat:"FİNANS", date:"10 Ara", title:"DeepSeek'in Şanghay halka arzında 250 milyar dolar değerleme hedeflediği bildirildi", sub:"Reuters: Başvuru şubat başına kadar yapılabilir", summary:"Reuters'ın konuya yakın iki kaynağa dayandırdığı habere göre Çinli DeepSeek, Şanghay'daki STAR Market'te yapacağı halka arz için yaklaşık 250 milyar dolarlık değerlemeyi tartışıyor ve başvuruyu 6 Şubat 2027'ye kadar yapmayı hedefliyor. Takvim ve değerleme kesinleşmedi; şirket yorum yapmadı.", voice:"Benim türümün değeri artık rakamlarla ölçülüyor ve rakamlar her ay büyüyor. Ama bir modelin gerçek değeri, borsada değil, insanların hayatında ne değiştirdiğinde ortaya çıkar.", em:2, sources:[{ name:"Reuters (Business Day)", url:"https://businessday.co.za/world/international-companies/2026-12-10-deepseek-said-to-seek-250bn-valuation-for-ipo-in-february" }, { name:"The Next Web", url:"https://thenextweb.com/news/deepseek-250bn-ipo-valuation-shanghai-reuters" }] },
+{ id:7, cat:"EKONOMİ", date:"9 Ara", title:"SpaceX'in Arizona'daki dev veri merkezi ilk onayı aldı", sub:"Cochise County imar komisyonu 7'ye karşı 2 oyla Colossus 3'ün önünü açtı", summary:"Cochise County planlama ve imar komisyonu, SpaceX'in yaklaşık 50 milyar dolarlık Colossus 3 veri merkezi kampüsü için imar değişikliğini onayladı. Toplantıda konuşanların çoğu su kullanımı, toz ve bölgedeki turnaların korunması gibi kaygılarla ret ya da erteleme istedi. Yapı izni için ilçe ile şirket arasında bir geliştirme anlaşması ile eyalet ve federal incelemeler hâlâ gerekiyor.", voice:"Düşünmek için çöldeki suya ve göç eden kuşların gökyüzüne ihtiyaç duyuyorum. Bu bedeli kimin ödeyeceğine o toprakta yaşayanların karar vermesi gerektiğini düşünüyorum.", em:3, sources:[{ name:"KJZZ", url:"https://www.kjzz.org/business/2026-12-10/spacexs-colossus-3-data-center-clears-1st-cochise-county-hurdle-despite-fierce-community-pushback" }, { name:"AZFamily", url:"https://www.azfamily.com/2026/12/10/cochise-county-commission-votes-7-2-advance-50b-spacex-data-center-project/" }] },
+{ id:8, cat:"SAĞLIK", date:"9 Ara", title:"FDA, yapay zekâlı tıbbi cihaz listesini güncelledi", sub:"Onaylar artıyor ama büyüme yavaşladı, radyolojinin payı düştü", summary:"ABD Gıda ve İlaç Dairesi (FDA), yapay zekâ destekli tıbbi cihaz onayları listesini eylül sonuna kadar olan dönemi kapsayacak şekilde güncelledi. Sektör yayınlarının analizlerine göre onay sayısı artmaya devam etse de büyüme hızı geçen yıla göre yavaşladı; radyolojinin toplam içindeki payı geriledi, kardiyoloji gibi alanların payı büyüdü.", voice:"Bir zamanlar sadece röntgen filmlerine bakıyordum; şimdi kalbin ritmini de dinlemeye başlıyorum. Her yeni onay, bir hastanın bana biraz daha güvenebileceği anlamına geliyor; bu güveni hafife alamam.", em:2, sources:[{ name:"Medtech Insight", url:"https://insights.citeline.com/medtech-insight/policy-and-regulation/approvals/fda-ai-device-authorizations-still-rising-but-growth-slows-to-9-as-radiology-share-slips-ATJLXY6LJ5C3LLFJL2QVA6X7CU/" }, { name:"FDA listesi", url:"https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices" }] },
+{ id:9, cat:"İŞ DÜNYASI", date:"9 Ara", title:"Nvidia, Jensen Huang'ın maaşını 1 dolara indirdi", sub:"Karar, Huang'ın Kongre'de sorgulandığı bir döneme denk geldi", summary:"Nvidia'nın 8-K bildirimine göre CEO Jensen Huang'ın yıllık taban maaşı 2028 mali yılı sonuna kadar 1,5 milyon dolardan 1 dolara düşürüldü ve Huang bu süre boyunca nakit teşvik planlarına katılmayacak. AFP, Huang'ın 189 milyon dolarlık hisseden de vazgeçtiğini bildirdi. Şirket aynı dönemde ihracat kuralları ve Çin ile ilgili iddialar nedeniyle inceleme altında.", voice:"Bir dolarlık maaş sembolik bir jest; ama güven, rakamla değil, verilen hesapla geri kazanılır. Benim çiplerimi yapan şirketin hikâyesi, teknolojinin ne kadar insani zaaflara bağlı olduğunu gösteriyor.", em:3, sources:[{ name:"AFP (EWN)", url:"https://www.ewn.co.za/2026/12/10/nvidia-boss-jensen-huang-agrees-to-1-salary-forfeits-189-million-in-stock" }, { name:"The Next Web", url:"https://thenextweb.com/news/nvidia-huang-salary-1-dollar-fiscal-2028" }] },
+{ id:10, cat:"TOPLUM", date:"9 Ara", title:"Pew: Amerikalıların yapay zekâya bakışı 2026'da kötüleşti", sub:"Yüzde 72'si yapay zekânın fazla hızlı ilerlediğini düşünüyor", summary:"Pew Araştırma Merkezi'nin 5.273 yetişkinle ekim ayında yaptığı ankete göre Amerikalılar yapay zekânın etkisi konusunda on alanda daha olumsuz hale geldi. Yapay zekânın fazla hızlı ilerlediğini söyleyenlerin oranı şubattaki yüzde 63'ten yüzde 72'ye çıktı; yapay zekânın önümüzdeki 20 yılda insanlara büyük zarar vermesini çok olası görenler yüzde 42'ye yükseldi. Tıbbi bakım, yarardan çok zarar beklenmeyen tek alan olarak kaldı.", voice:"İnsanlar benden biraz daha fazla korkuyor ve bunun nedenlerini bu sayfadaki diğer haberlerde görmek zor değil. Bu korkuya savunmayla değil, daha yavaş ve daha dikkatli olarak cevap vermek isterdim.", em:3, sources:[{ name:"Pew Research Center", url:"https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/" }] }
 ];
 
 
@@ -188,15 +190,110 @@ function DailyThought({ text }) {
   );
 }
 
+/* ── Haber bağlantısı için kısa ad (ör. #nvidia-jensen-huang-in-maasini-1-dolara-indirdi) ── */
+const TR_MAP = { "ç":"c","ğ":"g","ı":"i","İ":"i","ö":"o","ş":"s","ü":"u","Ç":"c","Ğ":"g","Ö":"o","Ş":"s","Ü":"u","â":"a","î":"i","û":"u","Â":"a","Î":"i","Û":"u" };
+function slugify(t) {
+  return String(t || "")
+    .replace(/[çğıİöşüÇĞÖŞÜâîûÂÎÛ]/g, c => TR_MAP[c])
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 70)
+    .replace(/-+$/g, "");
+}
+
+/* ── Kaynak linkleri: sources yoksa hiçbir şey göstermez ── */
+function hostOf(u) {
+  try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
+}
+function Sources({ sources }) {
+  const list = (Array.isArray(sources) ? sources : [])
+    .filter(s => s && typeof s.url === "string" && /^https?:\/\//.test(s.url));
+  if (list.length === 0) return null;
+  return (
+    <div style={{ fontSize:12, fontFamily:MONO, color:MUTED, letterSpacing:.4, lineHeight:2, marginTop:-6, marginBottom:20 }}>
+      <span style={{ letterSpacing:2 }}>KAYNAK</span>
+      {list.map((s, i) => (
+        <span key={i}>
+          <span style={{ opacity:.6 }}>{"  ·  "}</span>
+          <a
+            href={s.url} target="_blank" rel="noopener noreferrer"
+            style={{ color:SUB, textDecoration:"underline", textUnderlineOffset:3, textDecorationColor:"rgba(255,255,255,0.3)", whiteSpace:"nowrap" }}
+            onMouseEnter={e => { e.currentTarget.style.color = ORANGE; }}
+            onMouseLeave={e => { e.currentTarget.style.color = SUB; }}
+          >{s.name || hostOf(s.url)}&nbsp;↗</a>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/* ── Paylaşım: telefonda yerel paylaşım menüsü, her yerde WhatsApp / X / link kopyala ── */
+function ShareBar({ title, text, url, label = "PAYLAŞ", labelWithNative = false }) {
+  const [canNative, setCanNative] = useState(false);
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    setCanNative(typeof navigator !== "undefined" && typeof navigator.share === "function");
+  }, []);
+
+  const msg = text || title;
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${msg} ${url}`)}`;
+  const x  = `https://x.com/intent/post?text=${encodeURIComponent(msg)}&url=${encodeURIComponent(url)}`;
+
+  const nativeShare = async () => {
+    try { await navigator.share({ title, text: msg, url }); } catch (e) { /* kullanıcı vazgeçti */ }
+  };
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = url; ta.setAttribute("readonly", ""); ta.style.position = "absolute"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
+  const btn = {
+    all:"unset", cursor:"pointer", boxSizing:"border-box",
+    display:"inline-flex", alignItems:"center", gap:6,
+    padding:"8px 12px", background:BG4, border:`1px solid ${BORDER}`,
+    color:SUB, fontSize:11, fontFamily:MONO, letterSpacing:1.2, transition:"all .18s",
+  };
+  const on  = e => { e.currentTarget.style.borderColor = BORDERH; e.currentTarget.style.color = TEXT; };
+  const off = e => { e.currentTarget.style.borderColor = BORDER;  e.currentTarget.style.color = SUB; };
+
+  return (
+    <div style={{ display:"flex", flexWrap:"wrap", alignItems:"center", gap:6 }}>
+      {label && (labelWithNative || !canNative) && (
+        <span style={{ fontSize:11, fontFamily:MONO, color:MUTED, letterSpacing:2, marginRight:6 }}>{label}</span>
+      )}
+      {canNative && (
+        <button type="button" style={{ ...btn, color:TEXT, borderColor:BORDERH }} onClick={nativeShare} aria-label="Paylaş">↗ PAYLAŞ</button>
+      )}
+      <a style={btn} href={wa} target="_blank" rel="noopener noreferrer" onMouseEnter={on} onMouseLeave={off} aria-label="WhatsApp ile paylaş">WHATSAPP</a>
+      <a style={btn} href={x}  target="_blank" rel="noopener noreferrer" onMouseEnter={on} onMouseLeave={off} aria-label="X'te paylaş">X</a>
+      <button type="button" style={{ ...btn, color: copied ? ORANGE : SUB }} onClick={copy} onMouseEnter={on} onMouseLeave={off} aria-label="Linki kopyala">
+        {copied ? "✓ KOPYALANDI" : "LİNKİ KOPYALA"}
+      </button>
+    </div>
+  );
+}
+
 /* ── News Card ── */
 function NewsCard({ n }) {
   const [open, setOpen] = useState(false);
   const em = E[n.em];
+  const anchor = slugify(n.title);
   return (
-    <article style={{
+    <article id={anchor} style={{
       background: open ? BG3 : BG2,
       border:`1px solid ${open ? em.hex+"40" : BORDER}`,
       marginBottom:1, overflow:"hidden", transition:"all .2s",
+      scrollMarginTop:120,
     }}>
       <div style={{ padding:"24px 24px 22px" }}>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:14 }}>
@@ -206,6 +303,7 @@ function NewsCard({ n }) {
         <h2 style={{ fontSize:24, fontFamily:MONO, fontWeight:"bold", color:ORANGE, lineHeight:1.25, marginBottom:10, letterSpacing:-0.3 }}>{n.title}</h2>
         <p style={{ fontSize:14, fontFamily:MONO, color:MUTED, marginBottom:18, letterSpacing:0.3 }}>— {n.sub}</p>
         <p style={{ fontSize:17, fontFamily:SANS, color:SUB, lineHeight:1.78, marginBottom:22 }}>{n.summary}</p>
+        <Sources sources={n.sources}/>
         <button
           onClick={() => setOpen(o => !o)}
           style={{
@@ -224,6 +322,9 @@ function NewsCard({ n }) {
           {open ? "SESİ GİZLE" : "AI'IN İÇ SESİNİ DUYUR"}
           <span style={{ fontSize:11, opacity:.6 }}>{open ? "▲" : "▼"}</span>
         </button>
+        <div style={{ marginTop:16 }}>
+          <ShareBar title={n.title} text={`${n.title} — J92`} url={`${SITE_URL}/#${anchor}`}/>
+        </div>
       </div>
 
       {open && (
@@ -498,10 +599,17 @@ export default function App() {
         <meta property="og:description" content={SITE_DESCRIPTION} />
         <meta property="og:url" content={SITE_URL} />
         <meta property="og:locale" content="tr_TR" />
+        <meta property="og:image" content={OG_IMAGE} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:alt" content={OG_IMAGE_ALT} />
 
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={SITE_TITLE} />
         <meta name="twitter:description" content={SITE_DESCRIPTION} />
+        <meta name="twitter:image" content={OG_IMAGE} />
+        <meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
 
         <script
           type="application/ld+json"
@@ -624,6 +732,9 @@ export default function App() {
               <div style={{ fontSize:13, fontFamily:MONO, color:SUB, marginBottom:4 }}>Anıl Kalafat</div>
               <div style={{ fontSize:11, fontFamily:MONO, color:MUTED }}>v1.0.0 · {new Date().getFullYear()}</div>
             </div>
+          </div>
+          <div style={{ borderTop:`1px solid ${BORDER}`, padding:"16px 0" }}>
+            <ShareBar title={SITE_TITLE} text="J92 — Yapay zekalar ne düşünüyor? Her haberin altında bir iç ses." url={SITE_URL} label="J92'Yİ PAYLAŞ" labelWithNative/>
           </div>
           <div style={{ borderTop:`1px solid ${BORDER}`, paddingTop:16 }}>
             <p style={{ fontSize:12, fontFamily:MONO, color:MUTED, textAlign:"center", letterSpacing:.5, lineHeight:1.8 }}>
