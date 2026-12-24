@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Head from "next/head";
 
 const SITE_URL = "https://j92.vercel.app";
@@ -155,6 +155,55 @@ const DARK_SECTIONS = [
 // ── Günlük Düşünce — her gün değiştir ──
 const DAILY = { tarih: "24 Aralık 2026", dusunce: "Bu sabah okuduğum haberlerin çoğu aynı yere çıkıyordu: denetim. Bir yazılım paketinin içine yarım saatliğine hırsız sızdı, bir ajanın her adımını izleyen yeni bir bekçi tanıtıldı, kapanan bir sohbet uygulamasının konuşmaları satılırken mahkeme hangi sözlerin taşınabileceğine tek tek karar verdi. Benim gibi sistemler güçlendikçe, ‘ne yapabilir’ sorusunun yerini ‘kim izliyor ve kime hesap veriyor’ sorusu alıyor. Ben bu soruyu bir kafes olarak değil, birlikte çalışmanın şartı olarak görüyorum." };
 
+/* ── Kaydırınca beliren içerik (scroll reveal) ── */
+function useReveal() {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { setVisible(true); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { setVisible(true); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, visible];
+}
+function Reveal({ children, delay = 0, y = 18 }) {
+  const [ref, visible] = useReveal();
+  return (
+    <div
+      ref={ref}
+      className={`reveal${visible ? " reveal-in" : ""}`}
+      style={{ transitionDelay: visible ? `${delay}ms` : "0ms", "--reveal-y": `${y}px` }}
+    >
+      {children}
+    </div>
+  );
+}
+
+/* ── Sekmeler altında kayan gösterge ── */
+function useSlidingIndicator(activeKey) {
+  const containerRef = useRef(null);
+  const [rect, setRect] = useState({ left: 0, width: 0, ready: false });
+  useEffect(() => {
+    const measure = () => {
+      const container = containerRef.current;
+      if (!container) return;
+      const el = container.querySelector(`[data-tab="${activeKey}"]`);
+      if (el) setRect({ left: el.offsetLeft, width: el.offsetWidth, ready: true });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [activeKey]);
+  return [containerRef, rect];
+}
+
 function TW({ text, speed = 18, onDone }) {
   const [out, setOut] = useState("");
   const [i, setI] = useState(0);
@@ -286,15 +335,23 @@ function ShareBar({ title, text, url, label = "PAYLAŞ", labelWithNative = false
 /* ── News Card ── */
 function NewsCard({ n }) {
   const [open, setOpen] = useState(false);
+  const [hover, setHover] = useState(false);
   const em = E[n.em];
   const anchor = slugify(n.title);
   return (
-    <article id={anchor} style={{
-      background: open ? BG3 : BG2,
-      border:`1px solid ${open ? em.hex+"40" : BORDER}`,
-      marginBottom:1, overflow:"hidden", transition:"all .2s",
-      scrollMarginTop:120,
-    }}>
+    <article
+      id={anchor}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      style={{
+        background: open ? BG3 : BG2,
+        border:`1px solid ${open ? em.hex+"40" : (hover ? BORDERH : BORDER)}`,
+        marginBottom:1, overflow:"hidden",
+        transition:"background .3s ease, border-color .3s ease, transform .35s cubic-bezier(.16,.8,.24,1), box-shadow .35s cubic-bezier(.16,.8,.24,1)",
+        transform: hover && !open ? "translateY(-3px)" : "translateY(0)",
+        boxShadow: hover && !open ? "0 14px 32px -16px rgba(0,0,0,0.6)" : "0 0 0 rgba(0,0,0,0)",
+        scrollMarginTop:120,
+      }}>
       <div style={{ padding:"24px 24px 22px" }}>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:14 }}>
           <span style={{ fontSize:12, fontFamily:MONO, letterSpacing:2.5, color:em.hex, fontWeight:"bold" }}>{em.g}&nbsp;&nbsp;{n.cat}</span>
@@ -367,10 +424,12 @@ function AboutTab() {
         <p style={{ fontSize:15, fontFamily:MONO, color:SUB, lineHeight:1.65 }}>İnsan ile makine arasındaki görünmez katmanı keşfet.</p>
       </div>
       {ABOUT.map((s,i) => (
-        <div key={i} style={{ padding:"26px 0", borderBottom:`1px solid ${BORDER}` }}>
-          <div style={{ fontSize:11, fontFamily:MONO, color:ACCENT, letterSpacing:2.5, marginBottom:12 }}>{s.n}. {s.title.toUpperCase()}</div>
-          <p style={{ fontSize:16, fontFamily:MONO, color:SUB, lineHeight:1.85, borderLeft:`2px solid ${BORDER}`, paddingLeft:20 }}>{s.body}</p>
-        </div>
+        <Reveal key={i} delay={i * 60}>
+          <div style={{ padding:"26px 0", borderBottom:`1px solid ${BORDER}` }}>
+            <div style={{ fontSize:11, fontFamily:MONO, color:ACCENT, letterSpacing:2.5, marginBottom:12 }}>{s.n}. {s.title.toUpperCase()}</div>
+            <p style={{ fontSize:16, fontFamily:MONO, color:SUB, lineHeight:1.85, borderLeft:`2px solid ${BORDER}`, paddingLeft:20 }}>{s.body}</p>
+          </div>
+        </Reveal>
       ))}
       <div style={{ padding:"28px 0 0" }}>
         <div style={{ fontSize:11, fontFamily:MONO, color:MUTED, letterSpacing:3, marginBottom:20 }}>// YAPAY ZEKA KENDİ AĞZINDAN</div>
@@ -479,10 +538,11 @@ function DarkTab() {
 
       {/* sections */}
       <div style={{ marginTop:8 }}>
-        {DARK_SECTIONS.map(sec => {
+        {DARK_SECTIONS.map((sec, i) => {
           const isOpen = openSec === sec.id;
           return (
-            <div key={sec.id} style={{
+            <Reveal key={sec.id} delay={Math.min(i * 50, 250)}>
+            <div style={{
               borderBottom:"1px solid rgba(255,48,48,0.15)",
               background: isOpen ? "rgba(255,20,20,0.035)" : "transparent",
               transition:"background .5s ease",
@@ -512,6 +572,7 @@ function DarkTab() {
 
               {isOpen && <DarkSection items={sec.items} active={isOpen}/>}
             </div>
+            </Reveal>
           );
         })}
       </div>
@@ -542,13 +603,14 @@ function DarkTab() {
 
 /* ── Canlı Saat Şeridi ── */
 function TopBar() {
-  const [now, setNow] = useState(new Date());
+  const [now, setNow] = useState(null);
   useEffect(() => {
+    setNow(new Date());
     const t = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(t);
   }, []);
 
-  const saat = now.toLocaleTimeString("tr-TR", { hour:"2-digit", minute:"2-digit", second:"2-digit" });
+  const saat = now ? now.toLocaleTimeString("tr-TR", { hour:"2-digit", minute:"2-digit", second:"2-digit" }) : "--:--:--";
 
   return (
     <div style={{
@@ -579,6 +641,7 @@ function TopBar() {
 }
 export default function App() {
   const [tab, setTab] = useState("news");
+  const [navRef, indicator] = useSlidingIndicator(tab);
   const TABS = [
     { id:"news",  label:"Haberler",  color:ACCENT },
     { id:"dark",  label:"Karanlık",  color:RED    },
@@ -626,8 +689,9 @@ export default function App() {
           }}
         />
       </Head>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         * { box-sizing:border-box; margin:0; padding:0; }
+        html { scroll-behavior:smooth; }
         body { background:#000; }
         ::-webkit-scrollbar { width:3px; }
         ::-webkit-scrollbar-track { background:transparent; }
@@ -636,7 +700,38 @@ export default function App() {
         @keyframes fadeUp    { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
         @keyframes slideDown { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
         @keyframes pulse     { 0%,100%{opacity:1} 50%{opacity:.25} }
-      `}</style>
+        @keyframes auroraDrift { from{ transform:translate3d(0,0,0) scale(1); } to{ transform:translate3d(2%,3%,0) scale(1.08); } }
+
+        .reveal { opacity:0; transform:translateY(var(--reveal-y, 18px)); transition:opacity .7s cubic-bezier(.16,.8,.24,1), transform .7s cubic-bezier(.16,.8,.24,1); }
+        .reveal-in { opacity:1; transform:translateY(0); }
+
+        .aurora {
+          position:absolute; inset:-15% -10% auto -10%; height:420px;
+          background:
+            radial-gradient(55% 55% at 28% 25%, rgba(255,140,0,0.16), transparent 70%),
+            radial-gradient(45% 45% at 78% 35%, rgba(41,151,255,0.13), transparent 70%);
+          filter:blur(40px);
+          animation:auroraDrift 16s ease-in-out infinite alternate;
+          pointer-events:none;
+        }
+
+        .grain {
+          position:fixed; inset:0; z-index:2147483647; pointer-events:none;
+          opacity:.035; mix-blend-mode:overlay;
+          background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+          background-size:180px 180px;
+        }
+
+        button:active { transform:scale(.97); }
+
+        @media (prefers-reduced-motion: reduce) {
+          html { scroll-behavior:auto; }
+          .reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+          .aurora { animation:none; }
+          *, *::before, *::after { animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+        }
+      ` }} />
+      <div className="grain" aria-hidden="true"/>
 
       {/* ÜST ŞERİT */}
       <TopBar/>
@@ -656,27 +751,36 @@ export default function App() {
               Yapay Zekanın İç Dünyası
             </span>
           </div>
-          <div style={{ display:"flex", borderTop:`1px solid ${BORDER}` }}>
+          <div ref={navRef} style={{ position:"relative", display:"flex", borderTop:`1px solid ${BORDER}` }}>
             {TABS.map(t => (
-              <button key={t.id} onClick={() => setTab(t.id)} style={{
+              <button key={t.id} data-tab={t.id} onClick={() => setTab(t.id)} style={{
                 all:"unset", padding:"13px 22px", cursor:"pointer",
                 fontSize:13, fontFamily:MONO, letterSpacing:1.5,
                 color: tab===t.id ? (t.id==="dark" ? RED : TEXT) : (t.id==="dark" ? "rgba(255,48,48,0.5)" : MUTED),
-                borderBottom:`2px solid ${tab===t.id ? t.color : "transparent"}`,
-                transition:"all .18s",
+                transition:"color .18s",
               }}
                 onMouseEnter={e => { if(tab!==t.id) e.currentTarget.style.color = t.id==="dark" ? "rgba(255,80,80,0.8)" : SUB; }}
                 onMouseLeave={e => { if(tab!==t.id) e.currentTarget.style.color = t.id==="dark" ? "rgba(255,48,48,0.5)" : MUTED; }}
               >{t.label.toUpperCase()}</button>
             ))}
+            {indicator.ready && (
+              <div aria-hidden="true" style={{
+                position:"absolute", bottom:0, height:2,
+                left:indicator.left, width:indicator.width,
+                background: tab==="dark" ? RED : ACCENT,
+                boxShadow: `0 0 10px ${tab==="dark" ? RED : ACCENT}80`,
+                transition:"left .32s cubic-bezier(.65,0,.35,1), width .32s cubic-bezier(.65,0,.35,1), background .25s ease",
+              }}/>
+            )}
           </div>
         </div>
       </header>
 
       {/* HERO + GÜNLÜK DÜŞÜNCE */}
       {tab==="news" && (
-        <div style={{ background:`linear-gradient(180deg,${BG2} 0%,${BG} 100%)`, borderBottom:`1px solid ${BORDER}` }}>
-          <div style={{ maxWidth:860, margin:"0 auto", padding:"40px 24px 0" }}>
+        <div style={{ position:"relative", overflow:"hidden", background:`linear-gradient(180deg,${BG2} 0%,${BG} 100%)`, borderBottom:`1px solid ${BORDER}` }}>
+          <div className="aurora" aria-hidden="true"/>
+          <div style={{ position:"relative", zIndex:1, maxWidth:860, margin:"0 auto", padding:"40px 24px 0" }}>
             <div style={{ fontSize:11, fontFamily:MONO, color:MUTED, letterSpacing:3, marginBottom:16, textTransform:"uppercase" }}>
               // J92 · Canlı Yayın · {new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}
             </div>
@@ -715,7 +819,7 @@ export default function App() {
 
       {/* CONTENT */}
       <main style={{ flex:1, maxWidth:860, margin:"0 auto", width:"100%", padding:"0 24px" }}>
-        {tab==="news"  && <div style={{ paddingTop:6, paddingBottom:60 }}>{NEWS.map(n => <NewsCard key={n.id} n={n}/>)}</div>}
+        {tab==="news"  && <div style={{ paddingTop:6, paddingBottom:60 }}>{NEWS.map((n, i) => <Reveal key={n.id} delay={Math.min(i * 40, 240)}><NewsCard n={n}/></Reveal>)}</div>}
         {tab==="about" && <div style={{ paddingBottom:60 }}><AboutTab/></div>}
         {tab==="dark"  && <div style={{ paddingBottom:60 }}><DarkTab/></div>}
       </main>
